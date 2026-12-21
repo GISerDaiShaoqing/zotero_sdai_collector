@@ -13,7 +13,10 @@ html, body { height: 100%; background: transparent; overflow: hidden; }
   background-repeat: no-repeat;
   border: 2px solid rgba(255, 255, 255, .38);
   display: flex; align-items: center; justify-content: center;
-  -webkit-app-region: drag; cursor: grab; user-select: none;
+  /* 交互全走 ball.js 的指针事件（V1.3.3）：此前外圈用 -webkit-app-region: drag 系统拖动区，
+     而 Windows 上拖动区吞掉全部鼠标事件——右键菜单弹不出来（暂停后想右键恢复监听的最短
+     路径被堵死）、中心命中区又不可拖。改手动拖动后整球统一：单击=面板、按住拖动=移位、右键=菜单 */
+  cursor: grab; user-select: none;
 }
 #ball:active { cursor: grabbing; }
 /* 有待确认时红描边轻提示（数字在角标里） */
@@ -28,10 +31,6 @@ html, body { height: 100%; background: transparent; overflow: hidden; }
   border-radius: 2px; background: rgba(255, 255, 255, .85);
   transform: rotate(-36deg); pointer-events: none;
   box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
-}
-.hit {
-  position: absolute; inset: 13px; border-radius: 50%;
-  -webkit-app-region: no-drag; cursor: pointer;
 }
 .badge {
   position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px;

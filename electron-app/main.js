@@ -456,6 +456,15 @@ ipcMain.handle('ball-menu', () => {
     { label: '退出', click: () => { quitting = true; app.quit(); } },
   ]).popup({ window: ball });
 });
+// 手动拖动小球（V1.3.3，替代 app-region 系统拖动区——它吞右键）：渲染进程报屏幕坐标
+// 增量 → 主进程 setPosition；位置记忆仍走 'moved' 去抖落盘，ballBounds 恢复时夹回工作区
+ipcMain.on('ball-move', (e, dx, dy) => {
+  if (!ball || ball.isDestroyed()) return;
+  const ix = Math.round(Number(dx) || 0), iy = Math.round(Number(dy) || 0);
+  if (!ix && !iy) return;
+  const [x, y] = ball.getPosition();
+  ball.setPosition(x + ix, y + iy);
+});
 // 渲染进程报内容高度 → 统一贴靠（未拖动贴右下角；拖过则原地随内容伸缩）
 ipcMain.on('hud-resize', (e, h) => {
   placeHud(h);

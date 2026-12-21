@@ -20,6 +20,7 @@ contextBridge.exposeInMainWorld('api', {
   setFloat: (v) => ipcRenderer.invoke('set-float', v),
   ballClick: () => ipcRenderer.invoke('ball-click'),
   ballMenu: () => ipcRenderer.invoke('ball-menu'),
+  ballMove: (dx, dy) => ipcRenderer.send('ball-move', dx, dy),
   onBallState: (cb) => ipcRenderer.on('ball-state', (e, s) => cb(s)),
   onBallIcon: (cb) => ipcRenderer.on('ball-icon', (e, d) => cb(d)),
   openUrl: (u) => ipcRenderer.invoke('open-url', u),
